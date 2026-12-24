@@ -1,0 +1,29 @@
+# agents-loop-engine config (mahAnuj/agents-loop-engine, docs/SETUP.md).
+# Inert until the engine runs this repo; the daily digest already reads it.
+repo: mahAnuj/ai-support-bot
+rules_files: [AGENTS.md]
+gates:                            # AGENTS.md's commands; the same as .github/workflows/ci.yml
+  - npm ci
+  - npm run lint
+  - npm test
+  - npm run build
+  - cd connector && npm ci && npm test
+required_checks: [check]          # ci.yml's one job
+protected_paths:                  # AGENTS.md's security rules live in these
+  - src/lib/storage/**            # tokens and owners' connection strings
+  - src/lib/model/**              # owners' API keys and the model URL guard
+  - src/lib/connector/**          # backend signing secrets and the address guard
+  - src/lib/origins.ts            # which sites may embed a widget
+  - src/lib/guard.ts
+  - src/app/api/storage/**
+  - connector/**
+  - GOVERNANCE.md
+  - LICENSE
+cadence:
+  build_cycles_per_day: 1
+max_turns: 60
+agents: [prioritiser, architect, frontend-engineer, backend-engineer, security-reviewer, qa]
+budget:
+  weekly_share: 0.10
+  pause_above_account_use: 0.85
+  relax_below_account_use: 0.5
